@@ -16,16 +16,16 @@ if (-not (Test-Path $target)) {
     $content = @"
 # $Date — $Title
 
-## Learning
+## Concepts
 - 
 
-## Coding
+## Language
 - 
 
-## Tools
+## Coding Tools
 - 
 
-## Notes
+## Papers
 - 
 "@
     Set-Content -Path $target -Value $content -Encoding UTF8

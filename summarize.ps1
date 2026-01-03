@@ -11,9 +11,9 @@ if (-not (Test-Path $entriesDir)) {
     exit 1
 }
 
-function Get-LearningItems {
-    param([string]$Content)
-    $pattern = "(?ms)^\#\#\s+Learning\s*\r?\n(.*?)(?=^\#\#\s+|\Z)"
+function Get-SectionItems {
+    param([string]$Content, [string]$SectionName)
+    $pattern = "(?ms)^\#\#\s+$([regex]::Escape($SectionName))\s*\r?\n(.*?)(?=^\#\#\s+|\Z)"
     $m = [regex]::Match($Content, $pattern)
     if (-not $m.Success) { return @() }
     $block = $m.Groups[1].Value
@@ -34,26 +34,41 @@ $rows = New-Object System.Collections.Generic.List[object]
 foreach ($f in $files) {
     $date = [System.IO.Path]::GetFileNameWithoutExtension($f.Name)
     $content = Get-Content -Raw $f.FullName
-    $items = Get-LearningItems -Content $content
-    foreach ($it in $items) {
-        $rows.Add([PSCustomObject]@{ Date = $date; Learned = $it })
-    }
+    $concepts = Get-SectionItems -Content $content -SectionName 'Concepts'
+    $language = Get-SectionItems -Content $content -SectionName 'Language'
+    $tools = Get-SectionItems -Content $content -SectionName 'Coding Tools'
+    $papers = Get-SectionItems -Content $content -SectionName 'Papers'
+    $rows.Add([PSCustomObject]@{
+        Date = $date
+        Concepts = $concepts
+        Language = $language
+        CodingTools = $tools
+        Papers = $papers
+    })
 }
 
 $lines = New-Object System.Collections.Generic.List[string]
-$lines.Add('### Learning Summary')
+$lines.Add('### Summary')
 $lines.Add('')
 $lines.Add("Generated: " + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
 $lines.Add('')
 
 if ($rows.Count -eq 0) {
-    $lines.Add('_No learning items found._')
+    $lines.Add('_No entries found._')
 } else {
-    $lines.Add('| Date | Learned |')
-    $lines.Add('|------|---------|')
+    $lines.Add('| Date | Concepts | Language | Coding Tools | Papers |')
+    $lines.Add('|------|----------|----------|--------------|--------|')
     foreach ($row in $rows) {
-        $learnedEscaped = $row.Learned -replace '\|','\|'
-        $lines.Add("| $($row.Date) | $learnedEscaped |")
+        function JoinCell([string[]]$arr) {
+            if (-not $arr -or $arr.Count -eq 0) { return '' }
+            $joined = ($arr | ForEach-Object { $_ -replace '\|','\|' }) -join '<br>'
+            return $joined
+        }
+        $c = JoinCell $row.Concepts
+        $l = JoinCell $row.Language
+        $t = JoinCell $row.CodingTools
+        $p = JoinCell $row.Papers
+        $lines.Add("| $($row.Date) | $c | $l | $t | $p |")
     }
 }
 

@@ -1,7 +1,7 @@
-﻿### Learning Summary
+﻿### Summary
 
-Generated: 2026-01-02 19:08
+Generated: 2026-01-02 19:16
 
-| Date | Learned |
-|------|---------|
-| 2026-01-02 | David Silver RL notes (Chapter 1 ,2) |
+| Date | Concepts | Language | Coding Tools | Papers |
+|------|----------|----------|--------------|--------|
+| 2026-01-02 | RL notes - Prof. David Silver (Chapter 1-3) |  | Docking Intro |  |

@@ -20,18 +20,18 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 Copy/paste and edit:
 
 ```markdown
-# 2026-01-02 — Today’s Learning
+# 2026-01-02 — Today’s Notes
 
-## Learning
+## Concepts
 - 
 
-## Coding
+## Language
 - 
 
-## Tools
+## Coding Tools
 - 
 
-## Notes
+## Papers
 - 
 ```
 
@@ -52,8 +52,8 @@ git commit -m "Add daily entry"
 git push
 ```
 
-## Create a learning summary table
-- Generates `SUMMARY.md` with a table of everything under each day's `## Learning` section.
+## Create a summary table
+- Generates `SUMMARY.md` with columns for Concepts, Language, Coding Tools, Papers.
 ```powershell
 .\summarize.ps1 -Open
 ```
